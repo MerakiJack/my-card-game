@@ -62,7 +62,7 @@ Gates enforced by the test: best starter deck wins at least 60% in chapter 1, at
 - **Finale floor is 8%, not 15%.** The best starter deck beats the Crownless King 17% of the time and the others 0–8%; it is tuned as an end-game fight for a built deck.
 - **Individual starter decks have bad match-ups.** The Tideborn starter wins 0% against Eldest Oak Morwen and under 10% against several chapter 4 fights; players have other champions' decks by then (each chapter boss unlocks one).
 - **Campaign sample is 12 games per cell** (the plan asked for 50) to keep the suite to a few minutes. Set `CAMPAIGN_GAMES=50` to run the larger sample.
-- **Per-pairing first-player rate** reaches 60% in three pairings; only the overall rate is gated.
+- **Per-pairing first-player rate** reaches 60% in two pairings; only the overall rate is gated.
 - **Pack odds:** Legendary and Epic rates match the spec within 1%. Common and Rare are within 5%, because the "at least one Rare" rule moves weight from Common to Rare.
 - **Trials:** all 12 are solver-verified. Five of them (5, 6, 7, 10 and 12) are also verified to defeat the greedy AI line; the plan asked for all of 4–12.
 - **Hard AI** searches a beam of 6 to depth 8 (plan: 8 and 10) and scores the opponent's reply for the best three lines, to keep simulation time reasonable.
