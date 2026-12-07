@@ -128,7 +128,7 @@ Other fixed rulings:
 - "Random" always uses the in-state RNG. Random targets never include already-dead minions.
 - Healing cannot exceed max health. Buffs raise both current and max health.
 - A minion returned to hand becomes a fresh copy of its base card (buffs and damage lost). If the hand is full, it is destroyed instead (no Last Breath).
-- Minions that switch or enter outside a play-from-hand (summons, tokens) do not fire Deploy.
+- Minions that enter play any way other than being played from hand (summons, tokens) do not fire Deploy.
 - Auras and cost modifiers are never stored. `auras.ts` recomputes effective Attack/Health/cost from base + permanent buffs + active auras after every effect.
 
 ### 3.7 Engine API
