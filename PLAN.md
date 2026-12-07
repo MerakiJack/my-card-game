@@ -17,7 +17,7 @@ names, card text, characters, art, sounds, or UI layout from any existing card g
 |---|---|
 | Plays in any modern browser, laptop or phone | Static site, no backend, no accounts. Works offline after first load. |
 | Phone-first input | Every action is doable by tap alone. Drag is an optional extra. No hover-only information. |
-| Zero external assets | No image, font, or audio files fetched or licensed. Art is inline SVG + CSS; sound is synthesized with WebAudio. |
+| No runtime asset fetches | Everything ships in the build. Card art uses the free game-icons.net icon set (CC BY 3.0), installed from npm and bundled; sound is synthesized with WebAudio. No fonts or images are loaded from other sites. |
 | Never lose progress | Autosave to `localStorage` after every meta change and after every battle action. A killed tab resumes mid-battle. |
 | Correctness over flash | Rules engine is pure, deterministic, and tested headlessly before any UI exists. |
 | Session length | A battle takes 5–10 minutes. Decks are 24 cards, champions have 25 health. |
@@ -30,7 +30,7 @@ Out of scope: multiplayer, accounts, real-money anything, card trading, animated
 
 - **Vite + TypeScript (strict)**, **Preact** for UI, plain CSS (custom properties, no CSS framework).
 - **Vitest** for engine tests and simulations. **Playwright** (already on the build machine — do not reinstall browsers) for UI smoke tests.
-- No other runtime dependencies. No state library: one small hand-written store (`subscribe`/`getState`/`dispatch`).
+- One dev-time asset dependency: `@iconify-json/game-icons` (the game-icons.net set as JSON, CC BY 3.0). No other runtime dependencies. No state library: one small hand-written store (`subscribe`/`getState`/`dispatch`).
 - `vite.config.ts` uses `base: './'` so the build works from any static path (GitHub Pages, local file server).
 - A GitHub Actions workflow builds and deploys `dist/` to GitHub Pages on push to the default branch.
 
@@ -60,7 +60,7 @@ src/
     screens/         # Title, Home, Campaign, Encounter, Battle, Collection, DeckBuilder, Shop,
                      # PackOpening, Challenges, Puzzle, GauntletDraft, GauntletRun, Daily, Quests, Settings
     components/      # CardView, MinionView, ChampionView, Hand, Board, Dialogue, Modal, Toast
-    art/             # glyphs.ts (SVG path set), cardArt.tsx, frames.css
+    art/             # icons.ts (generated subset of game-icons), cardArt.tsx, frames.css
     anim.ts          # event-queue player
     audio.ts         # WebAudio synth
   styles/
@@ -496,7 +496,9 @@ The UI only ever dispatches entries from `legalActions(state)`; highlight logic 
 
 ### 9.5 Visual design
 - Dark slate table, parchment card faces. Faction colors: Emberkin `#d9542b`, Verdant `#4c9a52`, Tideborn `#3b8fc4`, Hollow `#8a5fb5`, Neutral `#9a8f7a`. Rarity gem: grey / blue / purple / gold.
-- **Card art without assets:** `glyphs.ts` holds ~40 simple single-path SVG glyphs (flame, fang, shield, leaf, wave, skull, wing, gear, crown, eye, …). Each card declares `art: { glyph, glyph2?, hue }`; `cardArt.tsx` composes them over a faction gradient with a deterministic pattern seeded by card id. Champions get a larger two-glyph emblem.
+- **Card art from game-icons.net:** every card, token, champion, and boss declares `art: { icon, hue? }`, where `icon` is a game-icons name chosen to depict that specific card (e.g. a scorpion for Dune Scorpion). No two collectible cards share an icon. `cardArt.tsx` renders the icon large over a faction gradient with a soft glow and a deterministic background pattern seeded by card id.
+- A build script (`scripts/build-icons.ts`) reads `@iconify-json/game-icons`, extracts only the icons referenced by card data into `src/ui/art/icons.ts`, and fails if any referenced name does not exist. Do not import the whole set into the bundle.
+- **Attribution is required by the licence:** a Credits screen (linked from Settings) and `README.md` state "Icons from game-icons.net by Lorc, Delapouite and contributors, licensed CC BY 3.0", with a link. Keep the licence note in `icons.ts` too.
 - Stats in bold corner badges (Attack left, Health right, cost top-left). Damaged health in red, buffed in green. Keywords get small icon chips on minions: Guard = heavy shield frame, Ward = gold shimmer ring, Veil = 60% opacity with mist, Stun = blue frost overlay.
 - System font stack only.
 
@@ -514,7 +516,7 @@ The UI only ever dispatches entries from `legalActions(state)`; highlight logic 
 |---|---|
 | **Rules unit tests** | One test per keyword, per trigger type, per DSL op; resolution order cases (simultaneous deaths, Last Breath chains, aura removal on death, Ward vs. Venom, Veil vs. area damage, full board, full hand, fatigue, both champions dying). |
 | **Card tests** | Table-driven: every one of the 96 cards and every token/boss card is played or triggered at least once in a minimal scenario and asserts its text. |
-| **Data lint** | Every card's rules text is *generated* from its DSL by `describe(card)` and shown in the UI, so text and behavior cannot drift. Lint: unique ids, costs 0–10, starter/enemy deck legality, every referenced card id exists. |
+| **Data lint** | Every card's rules text is *generated* from its DSL by `describe(card)` and shown in the UI, so text and behavior cannot drift. Lint: unique ids, unique icon per collectible card, costs 0–10, starter/enemy deck legality, every referenced card id exists. |
 | **Fuzz** | 2 000 games of random legal actions with random decks: no throw, no effect-cap hit, game always ends, invariants hold after every action (board ≤ 6, hand ≤ 9, health ≤ max, Aether 0–10, no dead minion on board). |
 | **Determinism** | Same seed and actions ⇒ deep-equal state; state survives `JSON.parse(JSON.stringify())` mid-game and continues identically. |
 | **Balance sim** | Normal AI vs Normal AI, every starter deck pairing × 200 games: each pairing 35–65% win rate, first-player win rate 45–58%, median game length 7–14 turns per side. Tune card numbers until it passes, and record final numbers in `BALANCE.md`. |
@@ -573,7 +575,7 @@ Each milestone ends with its gate green before the next begins. Commit per miles
 > Implement the game specified in `PLAN.md` in full, following the build order in section 11.
 > Do not stop between milestones; run each milestone's gate and fix failures before moving on.
 > Where the plan leaves authoring to you (starter and enemy deck lists, boss-only cards,
-> dialogue, puzzle layouts, quest and achievement lists, glyph art), make the content and
+> dialogue, puzzle layouts, quest and achievement lists, the icon chosen for each card), make the content and
 > validate it with the tests the plan names. Where simulation gates fail, tune card or
 > encounter numbers and record the changes in `BALANCE.md`. Finish only when
 > `npm run verify` passes and section 13 is satisfied; report anything that is not.
