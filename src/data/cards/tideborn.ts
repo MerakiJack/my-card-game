@@ -2,10 +2,10 @@ import { mk, on, dmg, heal, draw, buff, seq, stun, destroy, bounce } from './mk'
 const { m, s } = mk('tideborn');
 export const TIDEBORN = [
   s('Chill Touch', 1, 'C', 'snowflake-1', seq(dmg(1, 'target'), stun('target')), 'minion'),
-  m('Frostscale Minnow', 2, 2, 2, 'C', 'fish-scales', { target: 'enemyMinion', triggers: [on('deploy', stun('target'))] }),
+  m('Frostscale Minnow', 2, 2, 1, 'C', 'fish-scales', { target: 'enemyMinion', triggers: [on('deploy', stun('target'))] }),
   m('Brine Scholar', 2, 1, 3, 'C', 'open-book', { triggers: [on('spellCast', buff(1, 0, 'self'))] }),
   s('Undertow', 2, 'R', 'big-wave', bounce('target'), 'minion'),
-  m('Shell Guardian', 3, 1, 6, 'C', 'nautilus-shell', { kw: ['guard'] }),
+  m('Shell Guardian', 3, 1, 5, 'C', 'nautilus-shell', { kw: ['guard'] }),
   m('Wave Caller', 3, 2, 3, 'R', 'wave-crest', { target: 'enemyMinion', triggers: [on('deploy', bounce('target'))] }),
   s('Foresight', 3, 'C', 'all-seeing-eye', draw(2)),
   m('Mistweaver', 4, 3, 4, 'R', 'fog', { costAura: { spells: -1 } }),

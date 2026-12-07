@@ -15,6 +15,8 @@ export { cloneState, findMinion, champId, validTargets } from './effects';
 export { effAttack, cardCost } from './auras';
 
 const SPARE = 'spare-shard';
+/** Spare Shards given to the side that goes second (tuned by the balance simulation). */
+export const SPARE_COUNT = 2;
 
 function mkW(s: GameState, snaps = false): W { return { s, ev: [], q: [], snaps, n: 0 }; }
 
@@ -52,7 +54,7 @@ export function createGame(config: GameConfig): GameState {
 function beginPlay(w: W) {
   const s = w.s;
   s.mulliganDone = [true, true];
-  s.sides[other(s.first)].hand.push(SPARE);
+  for (let i = 0; i < SPARE_COUNT; i++) s.sides[other(s.first)].hand.push(SPARE);
   s.phase = 'play';
   s.active = s.first;
   startTurn(w);

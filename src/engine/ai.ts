@@ -47,6 +47,14 @@ function greedy(s: GameState, side: Side): Action {
     const val = evaluate(sim(v, a), side);
     if (val > bestV) { bestV = val; best = a; }
   }
+  // The Spare Shard has no immediate value; play it only when it unlocks a clearly better follow-up.
+  const shard = v.sides[side].hand.indexOf('spare-shard');
+  if (shard >= 0) {
+    const v2 = sim(v, { type: 'playCard', handIndex: shard });
+    let best2 = -Infinity;
+    for (const a of legalActions(v2)) if (a.type !== 'endTurn') best2 = Math.max(best2, evaluate(sim(v2, a), side));
+    if (best2 > bestV + 1.5 + 1) return { type: 'playCard', handIndex: shard };
+  }
   return best;
 }
 
@@ -69,14 +77,14 @@ function afterReply(s: GameState, side: Side): number {
 }
 
 function planHard(s: GameState, side: Side, budgetMs: number): Action[] {
-  const lethal = solveLethal(s, side, 4000);
+  const lethal = solveLethal(s, side, 1500);
   if (lethal) return lethal;
   const start = performance.now();
   const v = view(s);
   interface Node { st: GameState; path: Action[]; score: number; done: boolean }
   let beam: Node[] = [{ st: v, path: [], score: afterReply(v, side), done: false }];
   let bestDone: Node = { ...beam[0], done: true };
-  for (let depth = 0; depth < 10; depth++) {
+  for (let depth = 0; depth < 8; depth++) {
     const next: Node[] = [];
     for (const n of beam) {
       if (n.done) continue;
@@ -88,8 +96,8 @@ function planHard(s: GameState, side: Side, budgetMs: number): Action[] {
     }
     if (!next.length) break;
     next.sort((x, y) => y.score - x.score);
-    beam = next.slice(0, 8);
-    for (const n of beam) {
+    beam = next.slice(0, 6);
+    for (const n of beam.slice(0, 3)) {
       const sc = afterReply(n.st, side);
       if (sc > bestDone.score) bestDone = { ...n, score: sc, done: true };
     }

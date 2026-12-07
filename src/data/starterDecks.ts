@@ -12,11 +12,11 @@ export const STARTER_DECKS: Record<PlayFaction, CardId[]> = {
     ...x2('shield-novice', 'road-warden', 'caravan-guard', 'lorekeeper'), 'ironbark-sentinel', 'market-alchemist', 'gravel-golem', 'hill-giant',
   ],
   tideborn: [
-    ...x2('chill-touch', 'frostscale-minnow', 'brine-scholar', 'shell-guardian', 'foresight', 'glacier-turtle'),
-    ...x2('lantern-sprite', 'tinker-apprentice', 'road-warden', 'caravan-guard', 'gravel-golem'), 'pit-fighter', 'lorekeeper',
+    ...x2('chill-touch', 'frostscale-minnow', 'brine-scholar', 'shell-guardian', 'foresight'), 'glacier-turtle', 'undertow',
+    ...x2('lantern-sprite', 'tinker-apprentice', 'road-warden', 'caravan-guard'), 'pit-fighter', 'lorekeeper', 'gravel-golem', 'hill-giant',
   ],
   hollow: [
-    ...x2('bone-rattler', 'crypt-bat', 'dark-bargain', 'pallid-acolyte', 'wither'), 'sepulcher-knight', 'siphon-life',
-    ...x2('gutter-rat', 'road-warden', 'tinker-apprentice', 'alley-stalker'), 'pit-fighter', 'caravan-guard', 'storm-rider', 'gravel-golem',
+    ...x2('bone-rattler', 'crypt-bat', 'pallid-acolyte', 'wither', 'sepulcher-knight', 'siphon-life'),
+    ...x2('road-warden', 'tinker-apprentice', 'alley-stalker', 'pit-fighter', 'caravan-guard'), 'storm-rider', 'gravel-golem',
   ],
 };

@@ -1,0 +1,23 @@
+export interface AchievementDef { id: string; name: string; text: string; goal: number; shards: number }
+export const ACHIEVEMENTS: AchievementDef[] = [
+  { id: 'ch1', name: 'Out of the Fire', text: 'Clear Chapter 1', goal: 1, shards: 25 },
+  { id: 'ch2', name: 'First Leaf', text: 'Clear Chapter 2', goal: 1, shards: 25 },
+  { id: 'ch3', name: 'Last Page', text: 'Clear Chapter 3', goal: 1, shards: 50 },
+  { id: 'ch4', name: 'Court Adjourned', text: 'Clear Chapter 4', goal: 1, shards: 50 },
+  { id: 'finale', name: 'Crownbearer', text: 'Defeat the Crownless King', goal: 1, shards: 100 },
+  { id: 'heroic1', name: 'Tempered', text: 'Clear Chapter 1 on Heroic', goal: 1, shards: 50 },
+  { id: 'heroic2', name: 'Deep Roots', text: 'Clear Chapter 2 on Heroic', goal: 1, shards: 50 },
+  { id: 'heroic3', name: 'Annotated', text: 'Clear Chapter 3 on Heroic', goal: 1, shards: 75 },
+  { id: 'heroic4', name: 'Regicide', text: 'Clear Chapter 4 on Heroic', goal: 1, shards: 100 },
+  { id: 'gauntlet7', name: 'Unbroken', text: 'Finish a Gauntlet run with 7 wins', goal: 1, shards: 100 },
+  { id: 'trials', name: 'Trialmaster', text: 'Solve all 12 Trials', goal: 12, shards: 100 },
+  { id: 'commons', name: 'Common Ground', text: 'Own every Common card', goal: 1, shards: 50 },
+  { id: 'fullFaction', name: 'True Colours', text: 'Own every card of one faction', goal: 1, shards: 100 },
+  { id: 'oneHealth', name: 'By a Thread', text: 'Win a battle with 1 health left', goal: 1, shards: 50 },
+  { id: 'fastWin', name: 'Lightning Campaign', text: 'Win a battle by your 6th turn', goal: 1, shards: 50 },
+  { id: 'fatigue', name: 'Out of Pages', text: 'Win while your enemy is taking fatigue damage', goal: 1, shards: 50 },
+  { id: 'fullBoard', name: 'Standing Room Only', text: 'Have 6 minions on your board', goal: 1, shards: 25 },
+  { id: 'daily7', name: 'Creature of Habit', text: 'Reach a 7-day Daily streak', goal: 7, shards: 100 },
+  { id: 'wins50', name: 'Veteran Warden', text: 'Win 50 battles', goal: 50, shards: 75 },
+  { id: 'packs20', name: 'Collector', text: 'Open 20 packs', goal: 20, shards: 50 },
+];
